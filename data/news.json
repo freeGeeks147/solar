@@ -1,6 +1,6 @@
 {
   "_rules": "Edited by the news agent (see .github/news-agent.md). build.js checks every entry (src/news.js): each source must be an official government or regulator site or a listed news outlet; kind 'official' needs one official source, kind 'reported' needs two different outlets. Demands, estimates and expectations must say so.",
-  "last_checked": "2026-12-09",
+  "last_checked": "2026-12-11",
   "status": [
     {
       "label": {"en": "Central subsidy (PM Surya Ghar)", "hi": "केंद्र की सब्सिडी (पीएम सूर्य घर)"},
@@ -14,8 +14,8 @@
     },
     {
       "label": {"en": "Homes with rooftop solar under the scheme", "hi": "योजना में रूफ़टॉप सोलर वाले घर"},
-      "value": {"en": "About 69 lakh (26 November 2026); target 1 crore", "hi": "लगभग 69 लाख (26 नवंबर 2026); लक्ष्य 1 करोड़"},
-      "source": "https://www.business-standard.com/india-news/pm-surya-ghar-7-million-households-solar-subsidy-march-2027-126112700298_1.html"
+      "value": {"en": "Over 70 lakh (December 2026); target 1 crore", "hi": "70 लाख से ज़्यादा (दिसंबर 2026); लक्ष्य 1 करोड़"},
+      "source": "https://www.business-standard.com/economy/news/india-poverty-reduction-50-crore-indians-renewable-energy-pralhad-joshi-126121000445_1.html"
     },
     {
       "label": {"en": "GST on solar panels and devices", "hi": "सोलर पैनल और उपकरणों पर GST"},
