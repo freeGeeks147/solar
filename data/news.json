@@ -1,6 +1,6 @@
 {
   "_rules": "Edited by the news agent (see .github/news-agent.md). build.js checks every entry (src/news.js): each source must be an official government or regulator site or a listed news outlet; kind 'official' needs one official source, kind 'reported' needs two different outlets. Demands, estimates and expectations must say so.",
-  "last_checked": "2026-12-15",
+  "last_checked": "2026-12-17",
   "status": [
     {
       "label": {"en": "Central subsidy (PM Surya Ghar)", "hi": "केंद्र की सब्सिडी (पीएम सूर्य घर)"},
@@ -29,6 +29,16 @@
     }
   ],
   "items": [
+    {
+      "date": "2026-11-24",
+      "kind": "reported",
+      "title": {"en": "Draft rule: batteries for rooftop systems above 10 kW", "hi": "मसौदा नियम: 10 kW से बड़े रूफ़टॉप सिस्टम के लिए बैटरी"},
+      "summary": {"en": "This is a proposal, not a final rule. The Ministry of Power's draft amendment to the Electricity (Rights of Consumers) Rules would let state regulators require rooftop solar owners to add battery storage of at least 20% of daily generation. If a state sets no limit, it would apply to systems above 10 kW, from 1 April 2028. States could also charge for net-metered capacity above a set limit. Comments are open until 23 December 2026. Typical home systems of 1 to 3 kW would not be covered.", "hi": "यह एक प्रस्ताव है, अंतिम नियम नहीं। बिजली मंत्रालय के बिजली (उपभोक्ता अधिकार) नियमों में संशोधन के मसौदे के अनुसार राज्य नियामक रूफ़टॉप सोलर वालों से रोज़ के उत्पादन के कम से कम 20% के बराबर बैटरी स्टोरेज लगवा सकेंगे। अगर राज्य कोई सीमा तय नहीं करता, तो यह 1 अप्रैल 2028 से 10 kW से बड़े सिस्टम पर लागू होगा। राज्य तय सीमा से ज़्यादा नेट-मीटर्ड क्षमता पर शुल्क भी ले सकेंगे। 23 दिसंबर 2026 तक सुझाव दिए जा सकते हैं। 1 से 3 kW के आम घरेलू सिस्टम इसके दायरे में नहीं आएँगे।"},
+      "sources": [
+        {"name": "Business Standard", "url": "https://www.business-standard.com/industry/news/govt-proposes-net-metering-charges-mandatory-storage-for-rooftop-solar-126112400986_1.html"},
+        {"name": "Energetica India", "url": "https://www.energetica-india.net/news/power-ministry-proposes-20-percent-bess-mandate-for-rooftop-solar-systems-above-10-kw"}
+      ]
+    },
     {
       "date": "2026-11-23",
       "kind": "reported",
