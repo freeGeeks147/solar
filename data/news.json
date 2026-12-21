@@ -1,6 +1,6 @@
 {
   "_rules": "Edited by the news agent (see .github/news-agent.md). build.js checks every entry (src/news.js): each source must be an official government or regulator site or a listed news outlet; kind 'official' needs one official source, kind 'reported' needs two different outlets. Demands, estimates and expectations must say so.",
-  "last_checked": "2026-12-19",
+  "last_checked": "2026-12-21",
   "status": [
     {
       "label": {"en": "Central subsidy (PM Surya Ghar)", "hi": "केंद्र की सब्सिडी (पीएम सूर्य घर)"},
@@ -57,6 +57,17 @@
       "sources": [
         {"name": "SolarQuarter", "url": "https://solarquarter.com/2026/11/02/gerc-notifies-2026-distributed-renewable-energy-regulations-introduces-five-metering-options-and-bess-requirements-in-gujarat/"},
         {"name": "Energetica India", "url": "https://www.energetica-india.net/news/gujarat-allows-up-to-4-mw-distributed-re-systems-under-new-rules"}
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "official",
+      "title": {"en": "PM Surya Ghar stops taking new applications for now", "hi": "पीएम सूर्य घर में अभी नए आवेदन बंद"},
+      "summary": {"en": "MNRE said on 18 December 2026 that the national portal is not accepting new PM Surya Ghar applications, because active applications have reached the scheme's target of 1 crore homes. The ministry is removing stalled applications and will open new slots from time to time; the number of slots and the date and time to apply will be announced on the national portal. Applications already in progress go on, but stalled ones can be archived.", "hi": "MNRE ने 18 दिसंबर 2026 को बताया कि राष्ट्रीय पोर्टल पर पीएम सूर्य घर के नए आवेदन अभी नहीं लिए जा रहे, क्योंकि चालू आवेदन योजना के 1 करोड़ घरों के लक्ष्य तक पहुँच गए हैं। मंत्रालय अटके हुए आवेदन हटा रहा है और समय-समय पर नए स्लॉट खोलेगा; स्लॉट की संख्या और आवेदन की तारीख व समय राष्ट्रीय पोर्टल पर बताए जाएँगे। जो आवेदन पहले से चल रहे हैं वे जारी रहेंगे, पर अटके आवेदन हटाए जा सकते हैं।"},
+      "sources": [
+        {"name": "PIB", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351419"},
+        {"name": "ANI", "url": "https://www.aninews.in/news/business/govt-pauses-new-applications-under-pm-surya-ghar-scheme20261218171228/"},
+        {"name": "Energetica India", "url": "https://www.energetica-india.net/news/pm-surya-ghar-portal-stops-accepting-new-applications"}
       ]
     },
     {
