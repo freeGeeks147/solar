@@ -1,6 +1,6 @@
 {
   "_rules": "Edited by the news agent (see .github/news-agent.md). build.js checks every entry (src/news.js): each source must be an official government or regulator site or a listed news outlet; kind 'official' needs one official source, kind 'reported' needs two different outlets. Demands, estimates and expectations must say so.",
-  "last_checked": "2026-12-25",
+  "last_checked": "2026-12-27",
   "status": [
     {
       "label": {"en": "Central subsidy (PM Surya Ghar)", "hi": "केंद्र की सब्सिडी (पीएम सूर्य घर)"},
@@ -14,8 +14,8 @@
     },
     {
       "label": {"en": "Homes with rooftop solar under the scheme", "hi": "योजना में रूफ़टॉप सोलर वाले घर"},
-      "value": {"en": "72 lakh (December 2026); target 1 crore", "hi": "72 लाख (दिसंबर 2026); लक्ष्य 1 करोड़"},
-      "source": "https://newsonair.gov.in/rooftop-solar-systems-installed-at-72-lakh-households-under-pm-surya-ghar-muft-bijli-yojana-union-minister-pralhad-joshi/"
+      "value": {"en": "Over 75 lakh (December 2026); target 1 crore", "hi": "75 लाख से ज़्यादा (दिसंबर 2026); लक्ष्य 1 करोड़"},
+      "source": "https://www.businesstoday.in/india/story/major-milestone-pm-surya-ghar-yojana-crosses-75-lakh-households-575405-2026-12-23"
     },
     {
       "label": {"en": "GST on solar panels and devices", "hi": "सोलर पैनल और उपकरणों पर GST"},
@@ -57,6 +57,26 @@
       "sources": [
         {"name": "SolarQuarter", "url": "https://solarquarter.com/2026/11/02/gerc-notifies-2026-distributed-renewable-energy-regulations-introduces-five-metering-options-and-bess-requirements-in-gujarat/"},
         {"name": "Energetica India", "url": "https://www.energetica-india.net/news/gujarat-allows-up-to-4-mw-distributed-re-systems-under-new-rules"}
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "reported",
+      "title": {"en": "PM Surya Ghar portal to reopen for new applications on 4 January", "hi": "पीएम सूर्य घर पोर्टल 4 जनवरी को नए आवेदनों के लिए फिर खुलेगा"},
+      "summary": {"en": "MNRE says the PM Surya Ghar national portal will start taking fresh applications again on 4 January 2027, after inactive applications are archived. People whose applications were archived can apply again, but the new application is treated as a fresh one.", "hi": "MNRE के अनुसार पीएम सूर्य घर का राष्ट्रीय पोर्टल निष्क्रिय आवेदन हटाने के बाद 4 जनवरी 2027 से फिर नए आवेदन लेगा। जिनके आवेदन हटाए गए थे वे दोबारा आवेदन कर सकते हैं, पर उसे नया आवेदन माना जाएगा।"},
+      "sources": [
+        {"name": "Mercom India", "url": "https://mercomindia.com/pm-surya-ghar-revises-timelines-portal-to-reopen-on-january-4-2027"},
+        {"name": "Energetica India", "url": "https://www.energetica-india.net/news/mnre-to-reopen-pm-surya-ghar-portal-for-fresh-applications-on-jan-4"}
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "reported",
+      "title": {"en": "PM Surya Ghar crosses 75 lakh homes", "hi": "पीएम सूर्य घर 75 लाख घरों के पार"},
+      "summary": {"en": "The government said on 23 December 2026 that more than 75 lakh households have now benefited from rooftop solar under PM Surya Ghar: Muft Bijli Yojana. The scheme aims to reach 1 crore homes by March 2027.", "hi": "सरकार ने 23 दिसंबर 2026 को बताया कि पीएम सूर्य घर: मुफ़्त बिजली योजना के तहत अब 75 लाख से ज़्यादा घरों को रूफ़टॉप सोलर का लाभ मिल चुका है। योजना का लक्ष्य मार्च 2027 तक 1 करोड़ घर है।"},
+      "sources": [
+        {"name": "Business Today", "url": "https://www.businesstoday.in/india/story/major-milestone-pm-surya-ghar-yojana-crosses-75-lakh-households-575405-2026-12-23"},
+        {"name": "Deccan Herald", "url": "https://www.deccanherald.com/india/over-75-lakh-households-get-rooftop-solar-under-pm-surya-ghar-scheme-pralhad-joshi-in-lok-sabha-4265654"}
       ]
     },
     {
