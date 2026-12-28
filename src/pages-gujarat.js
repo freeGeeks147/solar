@@ -2,7 +2,8 @@
 const { esc, inr, inr2, t, fmtDate, icon } = require('./util');
 
 /*
- * Gujarat bill calculators (hub + one page per DISCOM), Gujarat solar and EV calculators,
+ * Gujarat bill calculators (hub covering the four state DISCOMs, which share one tariff, plus
+ * one page for each Torrent Power area, which has its own tariff), Gujarat solar and EV calculators,
  * and the subsidy / net metering / smart-meter guides.
  * ctx: { C, data, common, PAGES, forms, adSlot, faqHtml, sizes, pricePage }
  */
@@ -54,6 +55,26 @@ module.exports = function gujaratPages(lang, ctx) {
     return `<div class="table-wrap"><table><thead><tr><th>${tr('Use in a month', 'महीने की खपत')}</th><th class="num">${tr('Bill', 'बिल')}</th><th class="num">${tr('Cost per unit', 'प्रति यूनिट खर्च')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
+  const isState = (d) => d.tariffGroup === 'gujarat-state';
+  const stateDiscoms = data.discoms.filter(isState);
+
+  function catSectionsFor(g) {
+    return Object.keys(g.categories).map((k) => {
+      const cat = g.categories[k];
+      return `<div class="panel"><h3>${esc(catLabel(cat))}</h3>${slabTable(cat)}${fixedTable(cat.fixed)}</div>`;
+    }).join('');
+  }
+
+  function otherCharges(g) {
+    return `<h2>${tr('Other charges on your bill', 'बिल पर बाकी चार्ज')}</h2>
+<ul class="ticks">
+<li><strong>${tr('Fuel surcharge (FPPPA):', 'ईंधन सरचार्ज (FPPPA):')}</strong> ${tr(`about ${inr2(g.fppaPerUnit)} on every unit. Changes every three months.`, `हर यूनिट पर लगभग ${inr2(g.fppaPerUnit)}। हर तीन महीने में बदलता है।`)}</li>
+<li><strong>${tr('Electricity duty:', 'बिजली शुल्क:')}</strong> ${tr(`a state tax, about ${data.common.electricityDutyPct.urban}% in cities and ${data.common.electricityDutyPct.rural}% in villages.`, `राज्य का टैक्स, शहरों में लगभग ${data.common.electricityDutyPct.urban}% और गाँवों में ${data.common.electricityDutyPct.rural}%।`)}</li>
+<li><strong>${tr('Prepaid smart meter:', 'प्रीपेड स्मार्ट मीटर:')}</strong> ${tr(`${data.common.prepaidRebatePctOnEnergy}% off the energy charge.`, `बिजली चार्ज पर ${data.common.prepaidRebatePctOnEnergy}% छूट।`)}</li>
+<li><strong>${tr('Smart meter daytime discount:', 'स्मार्ट मीटर दिन की छूट:')}</strong> ${tr('60 paise off every unit used between 11 am and 5 pm.', 'सुबह 11 से शाम 5 बजे के बीच हर यूनिट पर 60 पैसे छूट।')} <a href="${PAGES.tou}">${tr('How it works', 'यह कैसे काम करता है')}</a></li>
+</ul>`;
+  }
+
   function discomPageSpec(d) {
     const g = data.tariffGroups[d.tariffGroup];
     const urban = g.categories.urban;
@@ -65,10 +86,7 @@ module.exports = function gujaratPages(lang, ctx) {
     const solar3 = C.solarRoi(data, common, { discom: d.id, loadKw: 4, units: 300, yieldKwhPerKwYear: 1490 });
     const N = nm(d);
 
-    const catSections = Object.keys(g.categories).map((k) => {
-      const cat = g.categories[k];
-      return `<div class="panel"><h3>${esc(catLabel(cat))}</h3>${slabTable(cat)}${fixedTable(cat.fixed)}</div>`;
-    }).join('');
+    const catSections = catSectionsFor(g);
 
     const faqs = [
       { q: tr(`What is the ${d.name} per unit rate in ${Y}?`, `${Y} में ${N} की प्रति यूनिट दर क्या है?`), a: tr(`For homes, ${d.name} charges ${inr2(firstRate)} per unit for the first ${urban.slabs[0].upto} units a month, rising to ${inr2(topRate)} per unit at higher use. A fuel surcharge (FPPPA) of about ${inr2(g.fppaPerUnit)} per unit and electricity duty are added, so the all-in rate is usually ₹6–9 per unit.`, `घरों के लिए ${N} महीने की पहली ${urban.slabs[0].upto} यूनिट पर ${inr2(firstRate)} प्रति यूनिट लेती है, और ज़्यादा खपत पर ${inr2(topRate)} तक। इसके ऊपर लगभग ${inr2(g.fppaPerUnit)} प्रति यूनिट ईंधन सरचार्ज (FPPPA) और बिजली शुल्क जुड़ता है, इसलिए कुल दर आमतौर पर ₹6–9 प्रति यूनिट होती है।`) },
@@ -102,13 +120,7 @@ ${adSlot('after-calc')}
 </section>
 <div class="cols">${catSections}</div>
 <section class="prose">
-<h2>${tr('Other charges on your bill', 'बिल पर बाकी चार्ज')}</h2>
-<ul class="ticks">
-<li><strong>${tr('Fuel surcharge (FPPPA):', 'ईंधन सरचार्ज (FPPPA):')}</strong> ${tr(`about ${inr2(g.fppaPerUnit)} on every unit. Changes every three months.`, `हर यूनिट पर लगभग ${inr2(g.fppaPerUnit)}। हर तीन महीने में बदलता है।`)}</li>
-<li><strong>${tr('Electricity duty:', 'बिजली शुल्क:')}</strong> ${tr(`a state tax, about ${data.common.electricityDutyPct.urban}% in cities and ${data.common.electricityDutyPct.rural}% in villages.`, `राज्य का टैक्स, शहरों में लगभग ${data.common.electricityDutyPct.urban}% और गाँवों में ${data.common.electricityDutyPct.rural}%।`)}</li>
-<li><strong>${tr('Prepaid smart meter:', 'प्रीपेड स्मार्ट मीटर:')}</strong> ${tr(`${data.common.prepaidRebatePctOnEnergy}% off the energy charge.`, `बिजली चार्ज पर ${data.common.prepaidRebatePctOnEnergy}% छूट।`)}</li>
-<li><strong>${tr('Smart meter daytime discount:', 'स्मार्ट मीटर दिन की छूट:')}</strong> ${tr('60 paise off every unit used between 11 am and 5 pm.', 'सुबह 11 से शाम 5 बजे के बीच हर यूनिट पर 60 पैसे छूट।')} <a href="${PAGES.tou}">${tr('How it works', 'यह कैसे काम करता है')}</a></li>
-</ul>
+${otherCharges(g)}
 <h2>${tr(`Sample ${esc(d.name)} bills (one month)`, `${esc(N)} के नमूना बिल (एक महीना)`)}</h2>
 ${exampleBills(d.id)}
 <p class="note">${tr('City area, regular meter, typical fuel surcharge.', 'शहरी क्षेत्र, सामान्य मीटर, सामान्य ईंधन सरचार्ज।')}</p>
@@ -122,25 +134,57 @@ ${faqHtml(faqs, lang)}`
   }
 
   function hubSpec() {
-    const g = data.tariffGroups['gujarat-state'].categories.urban;
+    const grp = data.tariffGroups['gujarat-state'];
+    const g = grp.categories.urban;
+    const b200 = C.calcBill(data, { discom: 'ugvcl', loadKw: 2, units: 200 });
+    const b300 = C.calcBill(data, { discom: 'ugvcl', loadKw: 3, units: 300 });
+    const marginal300 = C.marginalRate(data, { discom: 'ugvcl', loadKw: 3, units: 300 });
+    const names = stateDiscoms.map((d) => d.name).join(', ');
+    const areaCards = stateDiscoms.map((d) => `<div class="panel" id="${d.id}"><h3>${esc(nm(d))} · ${esc(region(d))}</h3>
+<p>${(HI ? d.areasHi : d.areas).map(esc).join(', ')}.</p>
+<p class="note">${tr(`Head office: ${esc(d.hq)}.`, `मुख्य कार्यालय: ${esc(d.hqHi)}।`)} <a href="${d.website}" rel="nofollow noopener">${esc(d.website.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a> · <a href="?discom=${d.id}#calculator">${tr(`Calculate a ${esc(d.name)} bill`, `${esc(nm(d))} का बिल निकालें`)}</a></p></div>`).join('');
     const faqs = [
       { q: tr(`What is the electricity unit rate in Gujarat in ${Y}?`, `${Y} में गुजरात में बिजली की प्रति यूनिट दर क्या है?`), a: tr(`For homes on UGVCL, MGVCL, DGVCL and PGVCL in cities: ${inr2(g.slabs[0].rate)} a unit for the first 50 units, ${inr2(g.slabs[1].rate)} for 51–100, ${inr2(g.slabs[2].rate)} for 101–250 and ${inr2(g.slabs[3].rate)} above 250 units a month, plus fuel surcharge and duty. Torrent Power has its own rates for Ahmedabad, Gandhinagar and Surat.`, `शहरों में UGVCL, MGVCL, DGVCL और PGVCL के घरों के लिए: महीने की पहली 50 यूनिट पर ${inr2(g.slabs[0].rate)}, 51–100 पर ${inr2(g.slabs[1].rate)}, 101–250 पर ${inr2(g.slabs[2].rate)} और 250 से ऊपर ${inr2(g.slabs[3].rate)} प्रति यूनिट, साथ में ईंधन सरचार्ज और शुल्क। अहमदाबाद, गांधीनगर और सूरत में टोरेंट पावर की अपनी दरें हैं।`) },
       { q: tr('Which electricity company supplies my area?', 'मेरे इलाके में कौन-सी बिजली कंपनी है?'), a: tr('Ahmedabad, Gandhinagar and Surat cities: Torrent Power. North Gujarat: UGVCL. Central Gujarat: MGVCL. South Gujarat: DGVCL. Saurashtra and Kutch: PGVCL. The name is printed at the top of your bill.', 'अहमदाबाद, गांधीनगर और सूरत शहर: टोरेंट पावर। उत्तर गुजरात: UGVCL। मध्य गुजरात: MGVCL। दक्षिण गुजरात: DGVCL। सौराष्ट्र और कच्छ: PGVCL। कंपनी का नाम बिल के ऊपर छपा होता है।') },
+      { q: tr('Do UGVCL, MGVCL, DGVCL and PGVCL have the same rates?', 'क्या UGVCL, MGVCL, DGVCL और PGVCL की दरें एक जैसी हैं?'), a: tr(`Yes. GERC sets one tariff schedule for all four state companies, so a home pays the same rate per unit in north, central and south Gujarat and in Saurashtra. Only Torrent Power (Ahmedabad, Gandhinagar and Surat cities) has its own rates.`, `हाँ। GERC चारों सरकारी कंपनियों के लिए एक ही टैरिफ़ तय करता है, इसलिए उत्तर, मध्य, दक्षिण गुजरात और सौराष्ट्र में घरों की प्रति यूनिट दर एक ही है। सिर्फ़ टोरेंट पावर (अहमदाबाद, गांधीनगर और सूरत शहर) की अपनी दरें हैं।`) },
+      { q: tr(`How much is the electricity bill for 200 or 300 units in Gujarat?`, `गुजरात में 200 या 300 यूनिट का बिजली बिल कितना आता है?`), a: tr(`On ${names}, about ${inr(b200.total)} for 200 units a month at 2 kW load, and about ${inr(b300.total)} for 300 units at 3 kW. At 300 units each extra unit costs about ${inr2(marginal300)}, which is what rooftop solar saves per unit.`, `${names} पर 2 kW लोड के साथ महीने में 200 यूनिट का बिल लगभग ${inr(b200.total)} और 3 kW पर 300 यूनिट का लगभग ${inr(b300.total)}। 300 यूनिट पर हर अतिरिक्त यूनिट लगभग ${inr2(marginal300)} की पड़ती है, यानी सोलर से हर यूनिट पर इतनी बचत।`) },
+      { q: tr('Is my bill for one month or two?', 'मेरा बिल एक महीने का है या दो का?'), a: tr('The four state companies usually bill homes every two months; Torrent Power bills monthly. Choose the billing period in the calculator and enter the units printed on your bill.', 'चारों सरकारी कंपनियाँ आमतौर पर घरों को हर दो महीने में बिल भेजती हैं; टोरेंट पावर हर महीने। कैलकुलेटर में बिल की अवधि चुनें और बिल पर छपी यूनिट भरें।') },
       { q: tr(`Did Gujarat electricity rates change in ${Y}?`, `क्या ${Y} में गुजरात की बिजली दरें बदलीं?`), a: tr('The base rates stayed the same. The prepaid smart meter discount went up to 3%, and the smart meter daytime discount (60 paise a unit) now runs from 11 am to 5 pm.', 'मूल दरें वही रहीं। प्रीपेड स्मार्ट मीटर की छूट बढ़कर 3% हुई, और स्मार्ट मीटर की दिन की छूट (60 पैसे प्रति यूनिट) अब सुबह 11 से शाम 5 बजे तक मिलती है।') }
     ];
     return {
       file: PAGES.gujaratBill,
       title: tr(`Gujarat Electricity Bill Calculator ${Y} – UGVCL, MGVCL, DGVCL, PGVCL, Torrent`, `गुजरात बिजली बिल कैलकुलेटर ${Y} – UGVCL, MGVCL, DGVCL, PGVCL, टोरेंट`),
-      description: tr(`Free Gujarat electricity bill calculator with ${Y} rates for UGVCL, MGVCL, DGVCL, PGVCL and Torrent Power.`, `UGVCL, MGVCL, DGVCL, PGVCL और टोरेंट पावर के लिए ${Y} की दरों वाला मुफ़्त गुजरात बिजली बिल कैलकुलेटर।`),
+      description: tr(`Free Gujarat electricity bill calculator with ${Y} rates for UGVCL, MGVCL, DGVCL, PGVCL and Torrent Power: unit rate slabs, fixed charge, fuel surcharge and duty.`, `UGVCL, MGVCL, DGVCL, PGVCL और टोरेंट पावर के लिए ${Y} की दरों वाला मुफ़्त गुजरात बिजली बिल कैलकुलेटर: यूनिट दर स्लैब, फ़िक्स्ड चार्ज, ईंधन सरचार्ज और शुल्क।`),
       h1: tr(`Gujarat Electricity Bill Calculator ${Y}`, `गुजरात बिजली बिल कैलकुलेटर ${Y}`),
-      lede: tr('Your bill, line by line, for every Gujarat electricity company.', 'गुजरात की हर बिजली कंपनी के लिए आपका बिल, लाइन-दर-लाइन।'),
+      lede: tr(`Your bill, line by line, for every Gujarat electricity company. Rates from ${eff}.`, `गुजरात की हर बिजली कंपनी के लिए आपका बिल, लाइन-दर-लाइन। दरें ${eff} से।`),
+      heroExtra: stats([
+        ['rupee', tr('Price per unit', 'प्रति यूनिट दर'), tr(`${inr2(g.slabs[0].rate)} to ${inr2(g.slabs[g.slabs.length - 1].rate)}`, `${inr2(g.slabs[0].rate)} से ${inr2(g.slabs[g.slabs.length - 1].rate)}`), true],
+        ['bolt', tr('200 units a month', 'महीने में 200 यूनिट'), tr(`about ${inr(b200.total)}`, `लगभग ${inr(b200.total)}`)],
+        ['bolt', tr('300 units a month', 'महीने में 300 यूनिट'), tr(`about ${inr(b300.total)}`, `लगभग ${inr(b300.total)}`)],
+        ['home', tr('Covers', 'क्षेत्र'), names]
+      ]),
       crumbs: [{ name: tr('Gujarat bill calculator', 'गुजरात बिल कैलकुलेटर'), file: PAGES.gujaratBill }],
       app: true,
       faqs,
       body: `${forms.billForm('ugvcl', lang)}
 ${adSlot('after-calc')}
-<section><h2 class="section-title">${tr('Choose your electricity company', 'अपनी बिजली कंपनी चुनें')}</h2>
-<ul class="tool-grid">${data.discoms.map((d) => `<li><a href="${discomFile(d)}">${icon('bolt')}<strong>${esc(nm(d))}</strong><small>${esc(region(d))}</small></a></li>`).join('')}</ul></section>
+<section class="prose">
+<h2>${tr(`Home electricity rates ${esc(Y)}: ${esc(names)}`, `घरेलू बिजली दरें ${esc(Y)}: ${esc(names)}`)}</h2>
+<p>${tr(`One GERC tariff schedule covers all four state companies, effective ${eff}. Slabs are per month. The more units you use, the higher the price of the extra units.`, `चारों सरकारी कंपनियों के लिए GERC का एक ही टैरिफ़, ${eff} से लागू। स्लैब हर महीने के हिसाब से हैं। जितनी ज़्यादा खपत, अतिरिक्त यूनिट उतनी महँगी।`)}</p>
+</section>
+<div class="cols">${catSectionsFor(grp)}</div>
+<section class="prose">
+${otherCharges(grp)}
+<h2>${tr('Sample bills (one month)', 'नमूना बिल (एक महीना)')}</h2>
+${exampleBills('ugvcl')}
+<p class="note">${tr('City area, regular meter, typical fuel surcharge. The same for all four state companies.', 'शहरी क्षेत्र, सामान्य मीटर, सामान्य ईंधन सरचार्ज। चारों सरकारी कंपनियों के लिए एक जैसा।')} <a href="${stateDiscoms[0].sourceUrl}" rel="nofollow noopener">${tr('Source: GERC tariff schedule', 'स्रोत: GERC टैरिफ़ अनुसूची')}</a></p>
+<h2>${tr('Which company supplies your area?', 'आपके इलाके में कौन-सी कंपनी है?')}</h2>
+<p>${tr('The name is printed at the top of your bill.', 'कंपनी का नाम बिल के ऊपर छपा होता है।')}</p>
+</section>
+<div class="cols">${areaCards}</div>
+<section><h2 class="section-title">${tr('Torrent Power has its own rates', 'टोरेंट पावर की अपनी दरें हैं')}</h2>
+<ul class="tool-grid">${data.discoms.filter((d) => !isState(d)).map((d) => `<li><a href="${discomFile(d)}">${icon('bolt')}<strong>${esc(nm(d))}</strong><small>${esc(region(d))}</small></a></li>`).join('')}</ul></section>
+${adSlot('mid')}
 ${faqHtml(faqs, lang)}`
     };
   }
@@ -279,5 +323,5 @@ ${faqHtml(faqs, lang)}`
     };
   }
 
-  return [hubSpec(), ...data.discoms.map(discomPageSpec), solarSpec(), evSpec(), subsidySpec(), netMeteringSpec(), touSpec()];
+  return [hubSpec(), ...data.discoms.filter((d) => !isState(d)).map(discomPageSpec), solarSpec(), evSpec(), subsidySpec(), netMeteringSpec(), touSpec()];
 };

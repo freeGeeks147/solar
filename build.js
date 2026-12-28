@@ -19,6 +19,7 @@ const gujaratPages = require('./src/pages-gujarat');
 const staticPages = require('./src/pages-static');
 const { statePages, billFile, solarFile } = require('./src/pages-states');
 const { checkNews, newsPage, homeNews } = require('./src/news');
+const { redirectList, hubHref, redirectHtml } = require('./src/redirects');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'site');
@@ -51,11 +52,22 @@ const PAGES = {
   privacy: 'privacy-policy.html',
   disclaimer: 'disclaimer.html',
   contact: 'contact.html',
-  news: 'solar-news.html'
+  news: 'solar-news.html',
+  generation: 'solar-panel-generation-per-day.html'
 };
-const pricePage = (kw) => `${kw}kw-solar-system-price-in-india.html`;
-const genPage = (kw) => `${kw}kw-solar-panel-generation-per-day.html`;
 const sizes = india.systemSizes.map((x) => x.kw);
+// The per-size price and generation pages were merged into the home page and one generation
+// page (they were near copies of each other). Links now open the hub with the size chosen.
+const pricePage = (kw) => hubHref('index.html', { kw });
+const genPage = (kw) => hubHref(PAGES.generation, { kw });
+const redirects = redirectList({
+  sizes,
+  oldPricePage: (kw) => `${kw}kw-solar-system-price-in-india.html`,
+  oldGenPage: (kw) => `${kw}kw-solar-panel-generation-per-day.html`,
+  genHub: PAGES.generation,
+  gujaratBill: PAGES.gujaratBill,
+  discoms: data.discoms
+});
 const lastReviewed = india.lastReviewed;
 
 function adSlot(name) {
@@ -97,6 +109,16 @@ for (const lang of LANGS) {
     const changed = !fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== html;
     if (changed) fs.writeFileSync(target, html);
     written.push({ lang, file: p.file, changed, langs: p.langs || ['en', 'hi'] });
+  }
+  // Old addresses of merged pages (English and Hindi only; Marathi never had them).
+  if (lang !== 'mr') {
+    for (const r of redirects) {
+      if (ownFiles.has(r.file)) throw new Error(`Redirect would overwrite a real page: ${r.file}`);
+      const abs = `${base}/${lang === 'en' ? '' : `${lang}/`}${r.target === 'index.html' ? '' : r.target}`;
+      const html = redirectHtml(r, lang, abs);
+      const target = path.join(dir, r.file);
+      if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== html) fs.writeFileSync(target, html);
+    }
   }
 }
 

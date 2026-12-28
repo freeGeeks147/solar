@@ -14,8 +14,10 @@ All maths runs in the browser. The tariff tables, sample bills and FAQs are bake
 Ahrefs (India) showed `[size]kw solar panel price`, `... price in india`, `... with subsidy` and `[size]kw solar panel unit generation` at 1,000+ searches/month each, all "Easy", while Gujarat bill-calculator searches were under 100. So the site leads with:
 
 - `index.html`: solar price hub for 1kW–10kW (price, subsidy, units/day, calculator)
-- `{n}kw-solar-system-price-in-india.html` and `{n}kw-solar-panel-generation-per-day.html` for 1, 2, 3, 4, 5, 6, 8 and 10 kW, generated from `data/india.json`
-- Gujarat bill, solar and EV calculators as a supporting section (`gujarat-electricity-bill-calculator.html` and the DISCOM pages)
+- `solar-panel-generation-per-day.html`: units per day, month and year for every size, by city and month
+- Gujarat bill, solar and EV calculators as a supporting section (`gujarat-electricity-bill-calculator.html` covers UGVCL, MGVCL, DGVCL and PGVCL, which share one tariff; Torrent Power Ahmedabad and Surat have their own pages)
+
+In December 2026 the separate `{n}kw-solar-system-price-in-india.html`, `{n}kw-solar-panel-generation-per-day.html` and state-DISCOM pages were merged into these hubs: Google had crawled them but left almost all unindexed as near-duplicates. Their old addresses are now redirect pages (`src/redirects.js`) that open the hub with the size or company chosen; keep them so old links and shares keep working.
 
 **Update `systemSizes` prices in `data/india.json` every 3–6 months** from current installer price lists, and refresh `lastReviewed`.
 

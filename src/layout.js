@@ -41,7 +41,7 @@ function layout(page, lang, ctx) {
     [tr('Solar price', 'सोलर कीमत', 'सौर किंमत'), PAGES.home],
     ['3kW', ctx.pricePage(3)],
     ['5kW', ctx.pricePage(5)],
-    [tr('Units per day', 'रोज़ की यूनिट', 'दररोजचे युनिट'), ctx.genPage(3)],
+    [tr('Units per day', 'रोज़ की यूनिट', 'दररोजचे युनिट'), PAGES.generation],
     [tr('Subsidy', 'सब्सिडी', 'अनुदान'), PAGES.subsidy],
     [tr('Gujarat bill', 'गुजरात बिल', 'गुजरात बिल'), PAGES.gujaratBill],
     [tr('EV charging', 'EV चार्जिंग', 'EV चार्जिंग'), PAGES.ev]
@@ -96,11 +96,14 @@ ${page.body}
 </div></main>
 <footer class="site-footer" data-nosnippet><div class="wrap">
 <div class="footer-grid">
-<div><h2>${tr('Solar price', 'सोलर कीमत', 'सौर किंमत')}</h2><ul>${ctx.sizes.map((k) => `<li><a href="${ctx.pricePage(k)}">${k}kW ${tr('solar price', 'सोलर कीमत', 'सौर किंमत')}</a></li>`).join('')}</ul></div>
-<div><h2>${tr('Units per day', 'रोज़ की यूनिट', 'दररोजचे युनिट')}</h2><ul>${ctx.sizes.map((k) => `<li><a href="${ctx.genPage(k)}">${k}kW ${tr('generation', 'उत्पादन', 'उत्पादन')}</a></li>`).join('')}</ul></div>
+<div><h2>${tr('Rooftop solar', 'रूफ़टॉप सोलर', 'छतावरील सौर')}</h2><ul>
+<li><a href="${PAGES.home}">${tr('Solar price, 1kW to 10kW', 'सोलर कीमत, 1kW से 10kW', 'सौर किंमत, 1kW ते 10kW')}</a></li>
+<li><a href="${PAGES.generation}">${tr('Units per day, 1kW to 10kW', 'रोज़ की यूनिट, 1kW से 10kW', 'दररोजचे युनिट, 1kW ते 10kW')}</a></li>
+<li><a href="${PAGES.subsidy}">${tr('PM Surya Ghar subsidy', 'पीएम सूर्य घर सब्सिडी', 'पीएम सूर्य घर अनुदान')}</a></li>
+</ul></div>
 <div><h2>${tr('Gujarat tools', 'गुजरात टूल', 'गुजरात साधने')}</h2><ul>
 <li><a href="${PAGES.gujaratBill}">${tr('Electricity bill calculator', 'बिजली बिल कैलकुलेटर', 'वीज बिल कॅल्क्युलेटर')}</a></li>
-${ctx.discoms.map((d) => `<li><a href="${d.slug}.html">${esc(lang === 'en' ? d.name : d.nameHi)} ${tr('bill', 'बिल', 'बिल')}</a></li>`).join('')}
+${ctx.discoms.filter((d) => d.tariffGroup !== 'gujarat-state').map((d) => `<li><a href="${d.slug}.html">${esc(lang === 'en' ? d.name : d.nameHi)} ${tr('bill', 'बिल', 'बिल')}</a></li>`).join('')}
 <li><a href="${PAGES.solar}">${tr('Solar savings (exact tariff)', 'सोलर बचत (सटीक टैरिफ़)', 'सौर बचत (अचूक दर)')}</a></li>
 <li><a href="${PAGES.ev}">${tr('EV charging cost', 'EV चार्जिंग खर्च', 'EV चार्जिंग खर्च')}</a></li>
 </ul></div>
