@@ -51,7 +51,6 @@ ${data.discoms.map((d) => `<li>${esc(lang === 'hi' ? d.nameHi : d.name)}: <a hre
 <p>${tr('Electricity rates every April, when new tariff orders come out. Fuel surcharge and solar prices every few months.', 'बिजली दरें हर अप्रैल में, जब नए टैरिफ़ आदेश आते हैं। ईंधन सरचार्ज और सोलर कीमतें हर कुछ महीनों में।')} ${tr(`Last reviewed ${date}.`, `अंतिम समीक्षा ${date}।`)}</p>
 <p>${tr('All figures are estimates for information only.', 'सभी आंकड़े केवल जानकारी के लिए अनुमान हैं।')} <a href="${PAGES.disclaimer}">${tr('Read the disclaimer', 'अस्वीकरण पढ़ें')}</a>.${contact}</p>
 <p>${tr(`Questions or corrections? <a href="${PAGES.contact}">Send us a message</a>.`, `सवाल या सुधार? <a href="${PAGES.contact}">हमें संदेश भेजें</a>।`)}</p>
-<p>${tr(`Our other site: <a href="https://usipotracker.com/">US IPO Tracker</a>, simple facts on companies listing in the US and India.`, `हमारी दूसरी साइट: <a href="https://usipotracker.com/">US IPO Tracker</a>, अमेरिका और भारत में शेयर बाज़ार में आने वाली कंपनियों की सरल जानकारी (अंग्रेज़ी में)।`)}</p>
 </section>`
   };
 
