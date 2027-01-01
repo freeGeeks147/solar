@@ -1,6 +1,6 @@
 {
   "_rules": "Edited by the news agent (see .github/news-agent.md). build.js checks every entry (src/news.js): each source must be an official government or regulator site or a listed news outlet; kind 'official' needs one official source, kind 'reported' needs two different outlets. Demands, estimates and expectations must say so.",
-  "last_checked": "2026-12-31",
+  "last_checked": "2027-01-01",
   "status": [
     {
       "label": {"en": "Central subsidy (PM Surya Ghar)", "hi": "केंद्र की सब्सिडी (पीएम सूर्य घर)"},
@@ -57,6 +57,16 @@
       "sources": [
         {"name": "SolarQuarter", "url": "https://solarquarter.com/2026/11/02/gerc-notifies-2026-distributed-renewable-energy-regulations-introduces-five-metering-options-and-bess-requirements-in-gujarat/"},
         {"name": "Energetica India", "url": "https://www.energetica-india.net/news/gujarat-allows-up-to-4-mw-distributed-re-systems-under-new-rules"}
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "reported",
+      "title": {"en": "From 1 January, net-metered rooftop solar must use Indian-made cells", "hi": "1 जनवरी से नेट-मीटर वाले रूफ़टॉप सोलर में भारतीय सेल ज़रूरी"},
+      "summary": {"en": "MNRE has kept 31 December 2026 as the last date of the exemption. Net-metered rooftop systems commissioned from 1 January 2027 must use solar cells from makers on its approved list (ALMM List-II). There is no blanket extension; MNRE will consider relief case by case. Homes taking the PM Surya Ghar subsidy already have to use made-in-India (DCR) panels, so for them little changes.", "hi": "MNRE ने छूट की आख़िरी तारीख 31 दिसंबर 2026 ही रखी है। 1 जनवरी 2027 से चालू होने वाले नेट-मीटर वाले रूफ़टॉप सिस्टम में उसकी मंज़ूर सूची (ALMM लिस्ट-II) वाली कंपनियों के सोलर सेल लगाने होंगे। सबके लिए छूट नहीं बढ़ी; MNRE हर मामले को अलग से देखेगा। पीएम सूर्य घर सब्सिडी लेने वाले घरों में पहले से भारत में बने (DCR) पैनल ज़रूरी हैं, इसलिए उनके लिए ज़्यादा कुछ नहीं बदलता।"},
+      "sources": [
+        {"name": "SolarQuarter", "url": "https://solarquarter.com/2026/12/25/mnre-updates-rooftop-solar-and-almm-rules-sets-january-2027-portal-reopening-and-considers-project-level-relaxations/"},
+        {"name": "Mercom India", "url": "https://www.mercomindia.com/mnre-retains-december-31-almm-ii-deadline-allows-case-by-case-exemptions"}
       ]
     },
     {
